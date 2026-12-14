@@ -4,7 +4,7 @@
 var LS_R = 'receipts_v1';
 var LS_S = 'receipt_settings_v1';
 var receipts = [];
-var settings = { shopName: 'محل التليفونات', shopPhone: '', footer: '', counter: 0 };
+var settings = { shopName: '', shopPhone: '', footer: '', counter: 0 };
 var currentId = null;
 
 function $(id) { return document.getElementById(id); }
@@ -588,7 +588,7 @@ function fillSettings() {
 }
 function applyShopHeader() {
   $('shopName').textContent = settings.shopName || 'إيصالات الاستلام';
-  $('shopSub').textContent = settings.shopPhone || 'محل التليفونات';
+  $('shopSub').textContent = settings.shopPhone || 'سجل استلام الأجهزة';
 }
 function saveSettingsForm() {
   settings.shopName = $('s-name').value.trim();
