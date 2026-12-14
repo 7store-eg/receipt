@@ -329,13 +329,13 @@ function renderPaper(r) {
     var cls = 'v' + (x.ltr ? ' ltr' : '') + (x.big ? ' big' : '') + (x.wrap ? ' wrap' : '');
     return '<div class="row"><div class="k">' + esc(x.k) + '</div><div class="' + cls + '">' + esc(x.v) + '</div></div>';
   }).join('');
-  var shop = settings.shopName || 'إيصال استلام';
+  var shop = settings.shopName || '';
   var isOut = r.status === 'out';
   var html = '<div class="paper-inner">' +
     '<div class="paper-top"><div>' +
-      '<div class="paper-shop">' + esc(shop) + '</div>' +
+      (shop ? '<div class="paper-shop">' + esc(shop) + '</div>' : '') +
       (settings.shopPhone ? '<div class="paper-shop-sub">' + esc(settings.shopPhone) + '</div>' : '') +
-    '</div><div class="paper-title">إيصال استلام' +
+    '</div><div class="paper-title">' + (shop ? 'إيصال استلام' : '') +
       '<div class="paper-no">' + esc(receiptNo(r)) + '</div>' +
       '<div class="paper-date">' + esc(fmtDate(r.createdAt)) + '<br>' + esc(fmtTime(r.createdAt)) + '</div>' +
       '<span class="paper-badge' + (isOut ? '' : ' in') + '">' + (isOut ? 'تم التسليم' : 'الجهاز معانا') + '</span>' +
@@ -347,7 +347,7 @@ function renderPaper(r) {
         (r.signature ? '<img src="' + r.signature + '" alt="توقيع العميل">' : '<span class="muted small">بدون توقيع</span>') +
       '</div><div class="sign-line">' + esc(r.name) + '</div></div>' +
       '<div class="sign-box"><div class="lbl">توقيع المحل</div><div class="sign-img"></div>' +
-      '<div class="sign-line">' + esc(shop) + '</div></div>' +
+      '<div class="sign-line">' + (esc(shop) || '&nbsp;') + '</div></div>' +
     '</div></div>' +
     (settings.footer ? '<div class="paper-foot">' + esc(settings.footer) + '</div>' : '');
   $('paper').innerHTML = html;
@@ -395,7 +395,7 @@ function drawReceipt(r, sigImg) {
   var bodyH = 0;
   rowLines.forEach(function (lines) { bodyH += Math.max(1, lines.length) * 42 + 26; });
 
-  var H = PAD + 120 + 40 + bodyH + 150 + 200 + 130 + PAD;
+  var H = PAD + 120 + 40 + bodyH + 150 + 210 + (settings.footer ? 130 : 40) + PAD;
   c.width = W; c.height = H;
   ctx = c.getContext('2d');
   ctx.direction = 'rtl';
@@ -407,8 +407,7 @@ function drawReceipt(r, sigImg) {
   var y = PAD + 26;
   ctx.textAlign = 'right'; ctx.fillStyle = '#15201e';
   ctx.font = font('800', 40);
-  ctx.fillText(settings.shopName || 'إيصال استلام', W - PAD, y);
-  y += 36;
+  if (settings.shopName) { ctx.fillText(settings.shopName, W - PAD, y); y += 36; }
   if (settings.shopPhone) {
     ctx.font = font('500', 26); ctx.fillStyle = '#6f7a75';
     ctx.fillText(settings.shopPhone, W - PAD, y); y += 30;
@@ -461,7 +460,7 @@ function drawReceipt(r, sigImg) {
     ctx.fillText(label, xRight, y + 10);
     if (img) {
       var iw = img.width, ih = img.height;
-      var maxW = sigBoxW, maxH = 100;
+      var maxW = sigBoxW, maxH = 118;
       var sc = Math.min(maxW / iw, maxH / ih);
       ctx.drawImage(img, xRight - iw * sc, y + 24, iw * sc, ih * sc);
     }
