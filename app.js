@@ -88,7 +88,7 @@ function renderList() {
   });
   var delivered = all.filter(function (r) { return r.status === 'out'; }).length;
   $('listStats').textContent = all.length
-    ? (nf.format(all.length) + ' إيصال — ' + nf.format(delivered) + ' تم تسليمه')
+    ? (nf.format(all.length) + ' إيصال · تم تسليم ' + nf.format(delivered))
     : '';
   $('emptyState').hidden = all.length > 0;
   var html = out.map(function (r) {
