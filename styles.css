@@ -158,8 +158,9 @@ main{max-width:560px;margin:0 auto;padding:16px 14px calc(120px + env(safe-area-
 .sig-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px}
 
 .sticky-actions{
-  display:flex;gap:10px;margin-top:4px;
-  position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;
+  display:flex;gap:10px;margin:0 -14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));
+  position:sticky;bottom:0;z-index:20;
+  background:linear-gradient(to top, var(--bg) 72%, rgba(244,243,239,0));
 }
 .primary-btn{
   flex:1;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:15px 18px;

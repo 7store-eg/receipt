@@ -147,6 +147,16 @@ function buildChips() {
   });
 }
 
+function bindSegments() {
+  ['seg-box', 'seg-charger'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      setSeg(id, b.getAttribute('data-val'));
+    });
+  });
+}
+
 function segValue(id) {
   var on = $(id).querySelector('button.on');
   return on ? Number(on.getAttribute('data-val')) : 0;
@@ -644,6 +654,7 @@ function init() {
   load();
   applyShopHeader();
   buildChips();
+  bindSegments();
   bindSig();
   $('formStamp').textContent = 'التاريخ: ' + fmtStamp(new Date().toISOString()) + ' (بيتسجل تلقائياً)';
 
