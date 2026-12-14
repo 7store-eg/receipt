@@ -504,13 +504,17 @@ function saveImage(r) {
 
 /* ============ whatsapp / share ============ */
 function waText(r) {
-  var rows = paperRows(r);
   var lines = ['*إيصال استلام ' + receiptNo(r) + '*'];
   if (settings.shopName) lines.push(settings.shopName);
   lines.push('');
-  rows.forEach(function (x) { lines.push(x.k + ': ' + x.v); });
-  lines.push('');
+  var dev = [r.brand, r.model].filter(Boolean).join(' ');
+  if (dev) lines.push('الجهاز: ' + dev);
+  if (r.imei) lines.push('IMEI: ****' + String(r.imei).slice(-4));
+  if (r.serviceType) lines.push('الخدمة: ' + r.serviceType);
+  lines.push('السعر المتفق عليه: ' + money(r.price));
   lines.push('التاريخ: ' + fmtStamp(r.createdAt));
+  lines.push('');
+  lines.push('الإيصال الكامل الموقّع محفوظ عندنا في المحل.');
   if (settings.shopPhone) lines.push('للاستفسار: ' + settings.shopPhone);
   return lines.join('\n');
 }
